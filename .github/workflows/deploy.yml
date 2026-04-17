@@ -1,0 +1,20 @@
+name: CI/CD Pipeline Arch Linux
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  despliegue_local:
+    runs-on: self-hosted
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v3
+
+      - name: Desplegar con Docker
+        run: |
+          echo "Levantando microservicio en Arch Linux..."
+          sudo docker compose down || true
+          sudo docker compose up -d --build
+          echo "¡Despliegue completado con éxito!"
